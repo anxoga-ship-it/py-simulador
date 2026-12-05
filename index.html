@@ -160,7 +160,7 @@ tr:last-child td{border-bottom:0}
 
 <div class="wrap">
   <header class="top">
-    <div class="id"><span class="eyebrow">Patrón de Yate · Marina Mercante y Galicia</span><h1>Simulador Patrón de Yate</h1></div>
+    <div class="id"><span class="eyebrow">Patrón de Yate · Marina Mercante y comunidades autónomas</span><h1>Simulador Patrón de Yate</h1></div>
     <span class="count" id="countdown"></span>
   </header>
   <nav class="tabs" role="tablist">
@@ -182,7 +182,7 @@ const MODS = {
   nav:{name:"Módulo de navegación",short:"Navegación",topics:[3,4],min:75}
 };
 const ORG = {D:"Marina Mercante",GAL:"Galicia",AND:"Andalucía",BAL:"Baleares",EUS:"Euskadi",MUR:"Murcia",CAN:"Canarias",U:"Añadidas por ti"};
-const ORGSEL = {dg:{l:"Marina Mercante + Galicia",k:["D","GAL"]},D:{l:"Solo Marina Mercante",k:["D"]},GAL:{l:"Solo Galicia",k:["GAL"]},all:{l:"Todas",k:null}};
+const ORGSEL = {all:{l:"Todas",k:null},dg:{l:"Marina Mercante + Galicia",k:["D","GAL"]},D:{l:"Solo Marina Mercante",k:["D"]},GAL:{l:"Solo Galicia",k:["GAL"]}};
 const inOrg=(q,o)=>{ const k=ORGSEL[o].k; return !k||k.includes(q.k)||q.k==="U"; };
 const LET = ["a","b","c","d"];
 const XK="py-extra-v1";
@@ -253,7 +253,7 @@ function startRun(o){
 }
 
 /* ---------- Examen ---------- */
-let examCfg={mode:"mix",mod:"full",org:"dg",test:"",picked:false};
+let examCfg={mode:"mix",mod:"full",org:"all",test:"",picked:false};
 function realTests(){ return DATA.T.filter(t=>{ const k=ORGSEL[examCfg.org].k; return !k||k.includes(t.k); }); }
 function seenPct(t){ const ids=t.ids; return ids.length? ids.filter(id=>S.q[id]).length/ids.length : 0; }
 function nextReal(tests){ if(!tests.length) return ""; const todo=tests.filter(t=>!S.done.includes(t.name));
@@ -439,7 +439,7 @@ function renderExamHome(){
 function histHTML(h){ if(!h.length) return ""; return `<section class="section"><h3>Últimos intentos</h3><div class="hist">${h.slice(0,8).map(x=>{const d=new Date(x.d);
   return `<div class="hrow"><span>${esc(x.m)}</span><span class="figs">${x.n-x.f}/${x.n}</span>${x.p===null?`<span class="figs">${d.getDate()}/${d.getMonth()+1}</span>`:`<span class="tag ${x.p?"ok":"ko"}">${x.p?"APTO":"NO APTO"}</span>`}</div>`;}).join("")}</div></section>`; }
 
-let pr={topics:new Set([1]),n:20,org:"dg",only:"smart"};
+let pr={topics:new Set([1]),n:20,org:"all",only:"smart"};
 function practicePool(){
   let pool=DATA.Q.filter(q=>pr.topics.has(q.t)&&inOrg(q,pr.org));
   if(pr.only==="fails") pool=pool.filter(q=>S.q[q.id]&&S.q[q.id].f>0);
